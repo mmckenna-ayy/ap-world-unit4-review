@@ -1,0 +1,602 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>AP World Unit 4 Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout concept: a nautical chart. Graticule header with a latitude ruler, tabbed workbench below, clean cards for study content. */
+:root{
+  --bg:#EDF2F4; --surface:#FFFFFF; --surface2:#E4ECEF; --ink:#14232B; --muted:#4F636C; --line:#C6D4DA;
+  --accent:#0E6B7A; --on-accent:#FFFFFF; --brass:#8A6414; --brass-bg:#F3E8CC;
+  --good:#1D7448; --good-bg:#DDF1E5; --bad:#A83228; --bad-bg:#F8E1DE; --grid:rgba(14,107,122,.10);
+  --font-display:'Fraunces',Georgia,'Times New Roman',serif;
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0C181E; --surface:#13252D; --surface2:#1B323C; --ink:#E6EEF1; --muted:#93A8B1; --line:#2A434D;
+  --accent:#58BACB; --on-accent:#08191E; --brass:#E0B25A; --brass-bg:#352B14;
+  --good:#63C994; --good-bg:#15332472; --bad:#F29389; --bad-bg:#3A1C19; --grid:rgba(88,186,203,.10);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C181E; --surface:#13252D; --surface2:#1B323C; --ink:#E6EEF1; --muted:#93A8B1; --line:#2A434D;
+  --accent:#58BACB; --on-accent:#08191E; --brass:#E0B25A; --brass-bg:#352B14;
+  --good:#63C994; --good-bg:#15332472; --bad:#F29389; --bad-bg:#3A1C19; --grid:rgba(88,186,203,.10);
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;
+  padding-block:0 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:880px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;line-height:1.15;margin:0}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* header */
+.hero{margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:calc(env(safe-area-inset-top,0px) + 28px) max(16px,env(safe-area-inset-left,0px)) 0;
+  background:
+   repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 36px),
+   repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 36px),var(--surface);
+  border-bottom:1px solid var(--line)}
+.hero .wrap{padding-bottom:0}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);font-weight:600}
+h1{font-size:clamp(30px,6vw,46px);font-weight:700;margin-top:6px}
+.sub{color:var(--muted);margin-top:8px;max-width:60ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 18px}
+.stat{border-left:3px solid var(--accent);padding-left:10px}
+.stat b{display:block;font-family:var(--font-display);font-size:24px;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.ruler{height:10px;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 10px),repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 50px);
+  background-size:100% 5px,100% 10px;background-repeat:repeat-x;background-position:0 100%,0 100%;opacity:.55}
+
+/* tabs */
+.tabs{display:flex;gap:4px;margin-top:22px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font-weight:600;color:var(--muted);white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.tab:hover{color:var(--ink)}
+.panel{padding-top:22px}
+
+/* controls */
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:14px;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:7px 14px;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.btn{border:1px solid var(--line);background:var(--surface);padding:9px 16px;border-radius:6px;font-weight:600}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.good{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.btn.warn{background:var(--brass-bg);border-color:var(--brass);color:var(--brass)}
+.btn[disabled]{opacity:.45;cursor:default}
+.spread{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted);font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--brass);background:var(--brass-bg);padding:2px 8px;border-radius:3px}
+.toolbar{display:grid;gap:12px;margin-bottom:18px}
+
+/* flashcards */
+.card{display:block;width:100%;min-height:240px;text-align:left;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:6px;padding:22px;margin:14px 0}
+.card.back{border-top-color:var(--brass)}
+.card .term{font-family:var(--font-display);font-size:clamp(26px,5vw,36px);font-weight:700;margin:12px 0 8px}
+.card .def{font-size:18px;max-width:62ch;margin-top:12px}
+.card .hint{color:var(--muted);font-size:14px;margin-top:18px}
+.known-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--good);margin-right:6px}
+.empty{padding:28px;border:1px dashed var(--line);border-radius:6px;color:var(--muted);text-align:center}
+
+/* quiz & options */
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px;margin-top:14px}
+.qdef{font-size:19px;margin:10px 0 16px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:11px 14px;width:100%}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt .l{font-weight:700;min-width:1.4em;color:var(--muted)}
+.opt .why{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+.opt.right{background:var(--good-bg);border-color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.opt[disabled]{cursor:default}
+.opt-body{min-width:0}
+
+/* source excerpt */
+.source{margin:14px 0;padding:14px 16px;background:var(--surface2);border-left:4px solid var(--brass);border-radius:0 6px 6px 0}
+.source p{font-family:var(--font-display);font-size:17px;line-height:1.55}
+.source cite{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:8px}
+.bar{height:6px;background:var(--surface2);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.score{font-family:var(--font-display);font-size:48px;font-weight:700;margin:6px 0}
+
+/* SAQ */
+.ace{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:20px}
+.ace div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:14px}
+.ace b{display:block;font-family:var(--font-display);font-size:18px;color:var(--accent)}
+.part{margin-top:18px}
+.part label{display:block;font-weight:600;margin-bottom:6px}
+textarea{width:100%;min-height:110px;resize:vertical;font:inherit;line-height:1.5;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+textarea:focus{border-color:var(--accent)}
+.wc{font-size:12px;color:var(--muted);text-align:right;margin-top:4px;font-variant-numeric:tabular-nums}
+.model{margin-top:10px;padding:14px 16px;background:var(--good-bg);border:1px solid var(--good);border-radius:6px}
+.model h3{font-size:16px;margin-bottom:6px}
+.model .earn{font-size:14px;color:var(--muted);margin-top:8px}
+.selfscore{display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:600}
+.selfscore input{width:18px;height:18px;accent-color:var(--accent)}
+.total{margin-top:18px;font-family:var(--font-display);font-size:22px}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:16px}
+.pick button{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.pick button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.pick small{display:block;color:var(--muted)}
+.pick .done{color:var(--good);font-weight:600}
+footer{margin-top:40px;color:var(--muted);font-size:13px}
+@media (max-width:520px){.stats{gap:8px}.stat b{font-size:20px}.card{padding:16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">AP World History: Modern · Unit 4</div>
+    <h1>Early Modern Period, 1450–1750</h1>
+    <p class="sub">Terms, stimulus-based multiple choice, and short answer practice built from your Unit 4 study guide (topics 4.1 to 4.5 and 4.8).</p>
+    <div class="stats" aria-label="Your progress">
+      <div class="stat"><b id="st-terms">0 / 0</b><span>Terms known</span></div>
+      <div class="stat"><b id="st-mcq">0 / 0</b><span>Best MCQ score</span></div>
+      <div class="stat"><b id="st-saq">0 / 0</b><span>SAQs attempted</span></div>
+    </div>
+    <div class="ruler" aria-hidden="true"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="tabs" role="tablist" aria-label="Review sections">
+    <button class="tab" role="tab" id="tab-terms" data-t="terms" aria-controls="panel-terms">Terms</button>
+    <button class="tab" role="tab" id="tab-mcq" data-t="mcq" aria-controls="panel-mcq">Multiple choice</button>
+    <button class="tab" role="tab" id="tab-saq" data-t="saq" aria-controls="panel-saq">Short answer</button>
+  </div>
+
+  <section class="panel" id="panel-terms" role="tabpanel" aria-labelledby="tab-terms">
+    <div class="toolbar">
+      <div class="spread">
+        <div class="seg" id="t-mode" role="group" aria-label="Study mode">
+          <button data-m="cards" aria-pressed="true">Flashcards</button>
+          <button data-m="quiz" aria-pressed="false">Definition quiz</button>
+        </div>
+        <label class="muted" id="t-hide-wrap"><input type="checkbox" id="t-hide"> Hide terms I know</label>
+      </div>
+      <div class="chips" id="t-chips" role="group" aria-label="Filter by topic"></div>
+    </div>
+    <div id="t-body"></div>
+  </section>
+
+  <section class="panel" id="panel-mcq" role="tabpanel" aria-labelledby="tab-mcq" hidden>
+    <div class="toolbar">
+      <div class="chips" id="m-chips" role="group" aria-label="Filter by topic"></div>
+    </div>
+    <div id="m-body"></div>
+  </section>
+
+  <section class="panel" id="panel-saq" role="tabpanel" aria-labelledby="tab-saq" hidden>
+    <div class="ace">
+      <div><b>A: Answer</b>Respond to exactly what the part asks. Start with the answer, not a restatement of the prompt.</div>
+      <div><b>C: Cite</b>Name specific evidence: a person, place, date, policy, or event from 1450–1750.</div>
+      <div><b>E: Explain</b>Use "because" or "which" to show how your evidence proves your answer. Each part is worth 1 point.</div>
+    </div>
+    <div class="pick" id="s-pick"></div>
+    <div id="s-body"></div>
+  </section>
+
+  <footer>Practice sources were written for this review in the style of AP stimuli. They are not direct quotations from historical documents. Your progress and draft answers are saved in this browser only.</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+const SEC={
+ "4.1":"4.1 Technology",
+ "4.2":"4.2 Exploration",
+ "4.3":"4.3 Columbian Exchange",
+ "4.4":"4.4 Empires Established",
+ "4.5":"4.5 Empires Maintained",
+ "4.8":"4.8 Continuity & Change"
+};
+
+/* ---------- DATA: TERMS ---------- */
+const TERMS=[
+{s:"4.1",t:"Caravel",d:"Small, fast Portuguese ship that combined square and lateen sails. It could sail against the wind and explore coasts and rivers, which made it the workhorse of early Portuguese exploration."},
+{s:"4.1",t:"Carrack",d:"Large, multi-masted Portuguese and Spanish ship with a deep hold. It carried heavy cargo, soldiers, and supplies across oceans, so it suited long-distance trade."},
+{s:"4.1",t:"Lateen sail",d:"Triangular sail used in the Indian Ocean and Mediterranean that lets a ship sail closer into the wind. Europeans adopted it through cross-cultural contact."},
+{s:"4.1",t:"Compass",d:"Magnetic direction-finding tool developed in China. It spread along Afro-Eurasian trade routes and let sailors navigate far from land."},
+{s:"4.1",t:"Astronomical charts and the astrolabe",d:"Star and sun tables, used with tools like the astrolabe, that let sailors work out latitude at sea. Knowledge from the Islamic world, China, and Europe combined to improve them."},
+{s:"4.1",t:"Technological diffusion",d:"Spread of tools and ideas between cultures through trade and travel. The compass, lateen sail, and navigation knowledge reached European sailors from Asia and the Islamic world."},
+
+{s:"4.2",t:"Age of Exploration",d:"Era beginning in the 1400s when European states sponsored long sea voyages. Motives are often summed up as gold, God, and glory: wealth, spreading Christianity, and prestige."},
+{s:"4.2",t:"Prince Henry the Navigator",d:"Portuguese prince who sponsored voyages down the West African coast in the 1400s, starting Portugal's push toward a sea route to Asia."},
+{s:"4.2",t:"Bartolomeu Dias",d:"Portuguese captain who rounded the southern tip of Africa (the Cape of Good Hope) in 1488, proving a sea route to the Indian Ocean was possible."},
+{s:"4.2",t:"Vasco da Gama",d:"Portuguese explorer who sailed around Africa to Calicut, India, in 1498. His voyage opened a direct sea route to the Asian spice trade."},
+{s:"4.2",t:"Christopher Columbus",d:"Genoese navigator sponsored by Spain's Ferdinand and Isabella. In 1492 he sailed west seeking a route to Asia and reached the Caribbean, beginning sustained contact between hemispheres."},
+{s:"4.2",t:"Treaty of Tordesillas (1494)",d:"Agreement, mediated by the pope, in which Spain and Portugal divided newly reached lands outside Europe along a line in the Atlantic. Spain got most of the Americas, Portugal got Brazil and the route around Africa."},
+{s:"4.2",t:"Conquistadors",d:"Spanish soldier-adventurers such as Cortés and Pizarro who conquered the Aztec and Inca empires, seeking gold, land, and glory."},
+{s:"4.2",t:"Ferdinand Magellan",d:"Portuguese captain sailing for Spain. His expedition (1519–1522) completed the first voyage around the world, though he died in the Philippines."},
+{s:"4.2",t:"Joint-stock company",d:"Business owned by shareholders who pool money and share profits and risks. It financed costly overseas trade without a single investor bearing all the loss."},
+{s:"4.2",t:"Dutch East India Company (VOC)",d:"Joint-stock company founded in 1602 that dominated the Southeast Asian spice trade. It had its own ships, soldiers, and forts and was based at Batavia."},
+{s:"4.2",t:"British East India Company",d:"Joint-stock company chartered in 1600 to trade in Asia, especially with India. It competed with the Dutch and Portuguese for trading rights."},
+
+{s:"4.3",t:"Columbian Exchange",d:"Transfer of plants, animals, diseases, people, and ideas between the Eastern Hemisphere (Afro-Eurasia) and the Western Hemisphere (the Americas) after 1492."},
+{s:"4.3",t:"Smallpox and disease vectors",d:"Eurasian diseases such as smallpox, measles, and influenza reached Indigenous Americans, who had no immunity. Epidemics killed a majority of the population in many regions and helped Europeans conquer them."},
+{s:"4.3",t:"Maize (corn)",d:"American crop that grows in many climates. It spread to Africa, Europe, and China and supported population growth."},
+{s:"4.3",t:"Potato",d:"American crop that is calorie-rich and grows in poor soil and cool climates. It fueled population growth in northern Europe."},
+{s:"4.3",t:"Sweet potato and cassava",d:"American root crops that spread to Asia and Africa. They grow in poor soil and helped feed growing populations in China and Africa."},
+{s:"4.3",t:"Sugar, wheat, and rice (to the Americas)",d:"Eurasian crops brought to the Americas. Sugar became the main plantation cash crop, which increased demand for enslaved labor."},
+{s:"4.3",t:"Horse",d:"Eurasian animal brought to the Americas by the Spanish. Plains peoples adopted it for bison hunting and warfare, which changed their way of life."},
+{s:"4.3",t:"Livestock (cattle, pigs, sheep)",d:"Eurasian domesticated animals brought to the Americas. They changed landscapes through grazing and provided meat, hides, and labor for colonists."},
+
+{s:"4.4",t:"Encomienda",d:"Spanish system granting colonists the right to demand labor and tribute from Indigenous communities in exchange for protection and Christian instruction. In practice it was often brutal exploitation."},
+{s:"4.4",t:"Viceroyalty",d:"Large Spanish colonial province ruled by a viceroy who represented the king. New Spain (1535) and Peru (1542) were the first two."},
+{s:"4.4",t:"Hernán Cortés and the Aztec conquest",d:"Spanish conquistador who defeated the Aztec capital Tenochtitlan in 1521. He relied on Indigenous allies such as the Tlaxcalans, and on epidemic disease."},
+{s:"4.4",t:"Francisco Pizarro and the Inca conquest",d:"Conquistador who captured the Inca emperor Atahualpa in 1532. A civil war and smallpox had already weakened the Inca state."},
+{s:"4.4",t:"Trading-post empire",d:"Network of fortified coastal ports used by Portuguese, Dutch, and others to control trade without conquering large territories. Examples include Elmina, Goa, Malacca, and Batavia."},
+{s:"4.4",t:"Kongo, Dahomey, and Asante",d:"West and Central African states shaped by European contact. Kongo's king Afonso I adopted Christianity but his kingdom was weakened by the slave trade. Dahomey and Asante grew powerful by trading captives for firearms."},
+{s:"4.4",t:"Queen Nzinga",d:"Ruler of Ndongo and Matamba in West Central Africa who resisted Portuguese expansion for decades through diplomacy, war, and alliances, including one with the Dutch."},
+{s:"4.4",t:"Ming China and European trade",d:"Ming China limited foreign traders to a few ports such as Canton and Macau. Huge inflows of American silver became the basis of its economy."},
+{s:"4.4",t:"Tokugawa Japan and sakoku",d:"After 1603 the Tokugawa shogunate banned Christianity and, in the 1630s, restricted foreign contact. Only Dutch and Chinese traders were allowed at Nagasaki. The goal was political stability and control."},
+{s:"4.4",t:"Manila galleons",d:"Spanish ships that carried American silver across the Pacific from Acapulco to Manila to buy Chinese goods. They linked the Americas and Asia."},
+{s:"4.4",t:"Mit'a system",d:"Inca labor tax requiring communities to send workers for public projects. The Spanish kept it but used it to supply forced labor for silver mines such as Potosí. This shows continuity with big change in purpose."},
+{s:"4.4",t:"Chattel slavery",d:"System in which enslaved people are legal property, enslaved for life, and their children inherit the status. It became tied to race and to plantation agriculture in the Americas, which set it apart from most earlier slavery."},
+{s:"4.4",t:"Middle Passage",d:"Brutal Atlantic crossing that carried enslaved Africans to the Americas. Over 10 million people were forced aboard ships, and many died on the voyage."},
+{s:"4.4",t:"Indentured servitude",d:"Labor contract in which a worker, often European, agreed to work for a fixed number of years in exchange for passage to the colonies. It was temporary, unlike chattel slavery."},
+{s:"4.4",t:"Hacienda",d:"Large landed estate in Spanish America worked by dependent laborers who were often tied to the land by debt. It grew crops and raised livestock for local markets."},
+{s:"4.4",t:"Maroon communities and Palmares",d:"Settlements founded by escaped enslaved people. Palmares in Brazil lasted most of the 1600s and is the best-known example of resistance to slavery."},
+{s:"4.4",t:"Stono Rebellion (1739)",d:"Revolt of enslaved people in South Carolina who tried to reach Spanish Florida. Colonial authorities responded by tightening slave codes."},
+
+{s:"4.5",t:"Potosí and silver mining",d:"Silver mountain in the Andes (modern Bolivia) mined from 1545. Its silver made Spain wealthy and flowed into the global economy, especially to China."},
+{s:"4.5",t:"Cash crop plantation",d:"Large farm growing a crop for export rather than local use, such as sugar, tobacco, or cotton. These plantations depended on enslaved labor in Brazil and the Caribbean."},
+{s:"4.5",t:"Tribute",d:"Payment in goods, labor, or money from conquered peoples to a ruler. Spanish and Portuguese colonial states collected tribute from Indigenous subjects."},
+{s:"4.5",t:"Mercantilism",d:"Economic policy in which a state tries to gain wealth, especially gold and silver, by exporting more than it imports. Colonies supply raw materials and buy manufactured goods from the home country."},
+{s:"4.5",t:"Navigation Acts",d:"English laws starting in 1651 requiring colonial goods to be carried on English ships and sold through England. They are a clear example of mercantilist policy."},
+{s:"4.5",t:"Casta system",d:"Social hierarchy in Spanish America that ranked people by ancestry and birthplace. Status affected legal rights, jobs, and taxes."},
+{s:"4.5",t:"Peninsulares and creoles",d:"Peninsulares were people born in Spain who held the top colonial offices. Creoles were people of Spanish descent born in the Americas who had wealth but less political power."},
+{s:"4.5",t:"Mestizo and mulatto",d:"Terms for people of mixed ancestry in the casta system. A mestizo had Spanish and Indigenous parentage, a mulatto had Spanish and African parentage."},
+{s:"4.5",t:"Syncretism",d:"Blending of beliefs or practices from different cultures into something new, such as African and Catholic traditions in the Americas."},
+{s:"4.5",t:"Our Lady of Guadalupe",d:"Image of the Virgin Mary said to have appeared to a Nahua man near Mexico City in 1531. It merged Catholic and Indigenous traditions and became a symbol of Mexican identity."},
+{s:"4.5",t:"Vodou and Santería",d:"Religions that formed when enslaved Africans combined West and Central African spiritual traditions with Catholic saints and rituals, in Saint-Domingue (Haiti) and Cuba."},
+{s:"4.5",t:"Changing gender roles",d:"Slave trade exported more men than women from many African regions, so women did more farming and trade there and polygyny increased. In the Americas, colonial law gave Spanish women property rights but limited their public roles."},
+{s:"4.5",t:"Spread of Christianity and Islam",d:"Catholic missionaries, including Jesuits, converted people in the Americas. In Africa, Islam kept spreading across the Sahel while Christianity took hold in places like Kongo."},
+
+{s:"4.8",t:"Global silver trade",d:"American silver moved to Europe and across the Pacific to China, where it served as currency. It linked the world's economies for the first time."},
+{s:"4.8",t:"Triangular trade",d:"Atlantic trade pattern linking Europe (manufactured goods), Africa (enslaved people), and the Americas (raw materials such as sugar and silver)."},
+{s:"4.8",t:"Indian Ocean trade continuity",d:"Europeans entered an Indian Ocean network already run by Arab, Indian, Swahili, and Chinese merchants. They added fortified ports and armed ships, but Asian merchants stayed central."},
+{s:"4.8",t:"Rise of European merchant classes",d:"Overseas trade enriched merchants and bankers in Atlantic states, which shifted power and wealth toward commerce and away from land-owning elites."}
+];
+
+/* ---------- DATA: MCQ ---------- */
+const MCQ=[
+{s:"4.1",who:"Practice source: description of a Portuguese ship, 1480s",src:"The new vessel is small enough to enter river mouths and shallow coasts, yet its triangular sails let it work its way against the wind. Our pilots steer by the compass and by tables of the heavens, and they return from the African coast in weeks where before it took months.",
+ q:"Which of the following best explains how the voyages described in the excerpt became possible?",
+ o:[["The introduction of gunpowder weapons and the printing press","Gunpowder and printing mattered in Europe but did not make sailing against the wind or navigating at sea possible."],
+    ["Navigation and sailing technologies that spread across Afro-Eurasia through trade, such as the lateen sail, compass, and astronomical charts","Correct. These technologies came from Asian, Islamic, and Mediterranean contact and were combined in ships like the caravel."],
+    ["The use of steam power to move ships against the wind","Steam ships were developed in the 1800s."],
+    ["Government monopolies that forced sailors to follow fixed routes","Monopolies shaped who could trade, not how ships physically sailed."]],a:1},
+{s:"4.2",who:"Practice source: letter from a European merchant, late 1400s",src:"Because every pepper and clove that reaches our city passes through the hands of many middlemen, it costs ten times what it costs at the source. If our king's ships can sail around Africa to the lands where these goods grow, we will buy directly and grow rich.",
+ q:"The merchant's argument best reflects which motivation for European maritime exploration?",
+ o:[["A wish to convert Muslim populations in North Africa","The excerpt discusses prices and profit, not religion."],
+    ["A desire to establish colonies of settlers in the Americas","The excerpt is about Asian goods reached by sailing around Africa."],
+    ["A desire to bypass middlemen and gain direct access to Asian trade goods","Correct. Italian and Muslim merchants controlled the routes, so European states looked for a sea route to trade directly."],
+    ["A need to respond to Mongol invasions of Europe","Mongol power had faded by the 1400s and the excerpt does not mention it."]],a:2},
+{s:"4.2",who:"Practice source: adapted from the charter of a Dutch trading company, 1600s",src:"The Company shall be funded by shares bought by merchants and citizens, who shall receive a part of the profits in proportion to their investment. The Company may build forts, keep armed ships and soldiers, and make treaties in Asia in the name of the States.",
+ q:"Which of the following best describes the historical significance of the arrangement in the excerpt?",
+ o:[["It allowed private investors to pool capital and risk while states gave companies power to expand trade abroad","Correct. Joint-stock companies like the VOC spread risk among shareholders and acted with state authority in Asia."],
+    ["It ended state involvement in overseas trade","The charter shows the state delegating power to the Company, not stepping away."],
+    ["It reflected the feudal obligations of nobles to their kings","Investors here are merchants buying shares, which is a commercial arrangement, not a feudal one."],
+    ["It guaranteed that every investor would profit","Shares carried risk. The point of a joint-stock company is to share both profit and loss."]],a:0},
+{s:"4.3",who:"Practice source: adapted Indigenous account of epidemic disease, 1500s",src:"Before the strangers came, our towns were full. Then came a sickness with spots upon the skin, and in many villages there were not enough living to bury the dead. The fields went untended and the old ways of ruling could not hold.",
+ q:"Which of the following was a direct consequence of the situation described in the excerpt?",
+ o:[["An increase in the Indigenous labor supply available to Spanish colonists","Epidemics sharply reduced the Indigenous population, so labor became scarcer."],
+    ["Greater reliance on enslaved Africans to replace lost labor in the Americas","Correct. With Indigenous labor shrinking, colonists increasingly imported enslaved Africans."],
+    ["A decline in European interest in conquering the Americas","The epidemics made conquest easier, so interest grew."],
+    ["A rapid spread of Indigenous crops to Europe through disease routes","Crops spread through trade and settlement. Diseases do not carry crops."]],a:1},
+{s:"4.3",who:"Practice source: report from a 17th-century observer in southern China",src:"Farmers now plant a root that came from across the sea. It thrives on sandy hillsides where rice will not grow, and villages that have planted it feed more children than they did a generation ago.",
+ q:"The development described in the excerpt is best understood as an effect of which of the following?",
+ o:[["The Columbian Exchange, which spread American crops that supported population growth in Eurasia","Correct. Sweet potatoes and maize from the Americas reached China and supported larger populations."],
+    ["The Silk Road trade, which carried Chinese crops west","The root crop is described as coming from across the sea, and Silk Road trade did not bring American crops."],
+    ["The Mongol conquest of China, which introduced new farming methods","The source is from the 1600s, long after the Mongol era, and describes a crop, not a conquest."],
+    ["Tokugawa Japan's restrictions on foreign trade","The excerpt does not mention Japan."]],a:0},
+{s:"4.4",who:"Practice source: adapted from a Spanish royal decree on colonial labor, 1500s",src:"Those colonists who receive this grant shall instruct the natives in the Holy Faith and protect them from harm. In return, the natives shall give their labor and tribute to the grant holder for as long as the Crown allows.",
+ q:"The system described in the excerpt best reflects which of the following goals of Spanish colonial policy?",
+ o:[["Replacing forced labor with free wage labor","The system obliges natives to give labor and tribute, so it is not free wage labor."],
+    ["Giving Indigenous communities control over their own land","The decree places Indigenous labor under colonists, not under Indigenous control."],
+    ["Encouraging Indigenous people to migrate to Spain","Nothing in the excerpt concerns migration to Europe."],
+    ["Organizing Indigenous labor for the benefit of colonists while spreading Christianity","Correct. The encomienda tied labor and tribute to religious instruction and strengthened Spanish control."]],a:3},
+{s:"4.4",who:"Practice source: adapted from a Japanese government edict, 1630s",src:"Japanese ships and Japanese people are forbidden to leave for foreign countries. The teaching of Christianity is prohibited. Of the foreigners, only the Chinese and the Dutch may trade, and only at Nagasaki.",
+ q:"The edict best reflects which of the following about Tokugawa Japan's response to European contact?",
+ o:[["An effort to limit foreign influence and maintain political and social control","Correct. The shogunate restricted trade and banned Christianity to protect stability."],
+    ["A decision to adopt European religion to strengthen the state","The edict does the opposite by banning Christianity."],
+    ["An effort to build an overseas trading empire in Southeast Asia","The edict forbids Japanese people from leaving the country."],
+    ["A rejection of all trade with the outside world","Trade with the Dutch and Chinese continued at Nagasaki."]],a:0},
+{s:"4.4",who:"Practice source: adapted account of a 1620s diplomatic meeting in West Central Africa",src:"The Portuguese governor offered the queen no seat, so she signaled a servant to kneel and sat upon her back as an equal. In the years that followed, she negotiated, made war, and joined the Dutch against Portugal to protect her kingdom's independence.",
+ q:"Which of the following best describes the broader context of the events in the excerpt?",
+ o:[["African rulers uniformly accepted Portuguese authority after first contact","The queen resists Portuguese authority, so acceptance was not uniform."],
+    ["Portugal quickly conquered the interior of West Central Africa","The source shows decades of negotiation and war without a quick Portuguese conquest."],
+    ["African leaders used diplomacy, warfare, and alliances with rival Europeans to resist European expansion","Correct. Nzinga is a well-known example of African resistance to state expansion."],
+    ["The Dutch and Portuguese cooperated to divide African territory","The excerpt describes the Dutch and Portuguese as rivals."]],a:2},
+{s:"4.4",who:"Practice source: colonial report from the Andes, 1600s",src:"Each year a share of the men from every village must travel to the great silver mountain and labor underground for a term, as in the time of the Inca. But now the silver goes to the Spanish king and to merchants, not to the Inca state.",
+ q:"The labor system described best illustrates which of the following?",
+ o:[["Continuity in a labor system, with change in who benefited from it","Correct. Spain adapted the Inca mit'a labor draft to serve colonial silver mining."],
+    ["The replacement of forced labor by free wage labor in the Americas","The men are required to go, so the labor is forced."],
+    ["The introduction of chattel slavery to the Andes","The workers are Indigenous villagers under a labor draft, not enslaved property."],
+    ["The end of Indigenous labor obligations after Spanish conquest","The excerpt shows an Indigenous obligation continuing under Spanish rule."]],a:0},
+{s:"4.4",who:"Practice source: adapted sale notice for a plantation, Barbados, 1680s",src:"For sale: a sugar estate with a mill, forty acres of cane, twelve oxen, and ninety slaves, together with their present and future children, who shall be the property of the buyer and his heirs.",
+ q:"Which of the following was a feature of the system described that distinguished it from most earlier forms of slavery?",
+ o:[["Enslaved status was temporary and ended after a set number of years","That describes indentured servitude. The notice says children remain property."],
+    ["Enslaved people were mainly prisoners of war used as household servants","The notice describes plantation labor, not household service."],
+    ["Enslaved status was inherited, treated people as property, and was tied to a commercial plantation economy","Correct. This hereditary, racialized chattel system served global sugar markets."],
+    ["Enslaved people had legal rights to buy their freedom in every colony","Some places allowed manumission, but the notice shows people and their children sold as property."]],a:2},
+{s:"4.5",who:"Practice source: description of a series of paintings from New Spain, 1700s",src:"A set of paintings shows families labeled by ancestry: 'Spaniard and Indian produce Mestizo,' 'Spaniard and African produce Mulatto.' The viceroy's office keeps similar records to decide who may hold office, pay tribute, or practice certain trades.",
+ q:"The paintings and records best reflect which of the following about colonial society in Spanish America?",
+ o:[["A system in which all groups held equal legal rights","The records are used to decide who may hold office or pay tribute, so rights were unequal."],
+    ["A hierarchy in which ancestry and birthplace shaped legal status and opportunity","Correct. This is the casta system."],
+    ["A shift to a society organized around religion instead of ancestry","The excerpt is about ancestry labels, not religious categories."],
+    ["The elimination of Indigenous and African social identities","The labels keep those identities visible within the hierarchy."]],a:1},
+{s:"4.5",who:"Practice source: adapted from an English trade law, 1650s",src:"No goods shall be brought into or carried out of any English colony except in ships owned and manned mostly by English subjects. Certain colonial products, such as sugar and tobacco, shall be shipped only to England.",
+ q:"The law in the excerpt was most directly intended to do which of the following?",
+ o:[["Promote free trade among European empires","The law restricts colonial trade to English ships and ports."],
+    ["Ensure that colonial trade enriched England and strengthened its merchant fleet","Correct. This is mercantilism: colonies provide raw materials and the home country benefits."],
+    ["Increase Indigenous participation in the Atlantic economy","The law does not mention Indigenous people."],
+    ["Reduce reliance on enslaved labor in plantation colonies","The law governs shipping and does not address labor."]],a:1},
+{s:"4.5",who:"Practice source: description of a religious festival in colonial Mexico",src:"Each December crowds climb a hill where an Aztec mother goddess was once honored. They now honor a dark-skinned Virgin Mary who they say appeared to a Nahua man in 1531. Priests lead the Mass, but the dancers and flowers follow older customs.",
+ q:"The festival described is best understood as an example of which of the following?",
+ o:[["The complete replacement of Indigenous religion by Catholicism","The excerpt shows older customs continuing inside Catholic worship."],
+    ["The rejection of Christianity by Indigenous communities","The people honor the Virgin Mary, so they have not rejected Christianity."],
+    ["The introduction of Islam to the Americas","Nothing in the excerpt concerns Islam."],
+    ["Syncretism, in which Catholic and Indigenous traditions blended","Correct. Our Lady of Guadalupe is a classic example of syncretism."]],a:3},
+{s:"4.8",who:"Practice source: report of a Spanish official in Manila, 1600s",src:"Each year the great galleon arrives from Acapulco loaded with silver mined in the mountains of Peru and Mexico. Chinese merchants take it in exchange for silk and porcelain, and the Emperor's tax collectors now demand payment in the same silver.",
+ q:"Which of the following best describes the long-term significance of the trade described in the excerpt?",
+ o:[["It isolated the Americas from the rest of the world economy","The silver trade tied the Americas to Asia and Europe."],
+    ["It ended China's participation in world trade","Chinese demand for silver drew China further into world trade."],
+    ["It showed that trade was limited to regional exchange","The route spans three continents, which is global exchange."],
+    ["It helped create a global trade network linking the Americas, Europe, and Asia","Correct. American silver became currency across Europe and China, and trade connected the hemispheres for the first time."]],a:3}
+];
+
+/* ---------- DATA: SAQ ---------- */
+const SAQ=[
+{title:"Columbian Exchange",s:"4.3",
+ stim:{text:"The Columbian Exchange was not an even trade. Europeans and Africans who crossed the Atlantic carried microbes that killed a majority of Indigenous people in many regions, while American crops such as maize and potatoes later fed growing populations across Eurasia and Africa. The exchange reshaped societies on both sides of the ocean, but its benefits and costs fell very unevenly.",who:"Practice excerpt in the style of a historian's argument"},
+ parts:[
+  {k:"A",q:"Identify ONE claim the author makes about the Columbian Exchange.",m:"The author claims that the Columbian Exchange's benefits and costs were distributed unevenly, with Indigenous Americans suffering the greatest losses.",e:"Restates a specific claim from the excerpt in your own words. Quoting one phrase is fine, but you must identify a claim, not just copy a sentence at random."},
+  {k:"B",q:"Explain ONE piece of historical evidence from 1450 to 1750 that supports the author's claim.",m:"Smallpox and other Eurasian diseases devastated Indigenous populations who had no immunity. Epidemics helped Cortés and his allies defeat the Aztec capital Tenochtitlan in 1521, and populations across the Americas fell sharply. This supports the claim because Indigenous peoples bore enormous costs while Europeans gained land, silver, and labor.",e:"Names specific evidence (smallpox, Aztec conquest, population collapse) AND explains how it shows uneven costs."},
+  {k:"C",q:"Explain ONE piece of historical evidence from 1450 to 1750 that complicates or qualifies the author's claim.",m:"Horses brought by the Spanish spread across North America. By the early 1700s Plains peoples such as the Comanche used horses to hunt bison and expand their power. This complicates the claim because some Indigenous groups gained important advantages from the exchange.",e:"Names evidence that cuts against a simple winners-and-losers story. Other acceptable answers: American crops also fed Indigenous farmers who survived, or Africans were affected in complicated ways by new crops like maize and cassava."}
+ ]},
+{title:"Exploration and trade",s:"4.2",
+ stim:null,
+ parts:[
+  {k:"A",q:"Identify ONE economic motivation for European maritime exploration in the period 1450 to 1750.",m:"European states wanted direct access to Asian spices and other luxury goods so they could bypass Italian and Muslim middlemen and increase profits.",e:"Names one economic motive. Gold, spices, and new markets all count. Religious or prestige motives do not count for this part."},
+  {k:"B",q:"Explain ONE way a technological innovation helped make long-distance maritime voyages possible during this period.",m:"The Portuguese caravel combined square and lateen sails, which allowed ships to sail against the wind. This let sailors explore down the West African coast and return, which eventually opened the route around Africa to India.",e:"Names one technology (caravel, lateen sail, compass, astronomical charts) AND explains what it let sailors do."},
+  {k:"C",q:"Explain ONE way European maritime trade changed OR did not change Indian Ocean trade networks between 1450 and 1750.",m:"Change: the Portuguese captured ports such as Goa (1510) and Malacca (1511) and forced many ships to buy passes. Later the Dutch VOC took control of much of the spice trade, so Europeans became powerful participants in the network. (Continuity answer: Asian and Arab merchants such as Gujarati traders still carried most Indian Ocean trade, because Europeans joined an existing network and could not control all of it.)",e:"Takes a side (change or continuity), gives specific evidence, and explains why it shows change or continuity."}
+ ]},
+{title:"Chattel slavery",s:"4.4",
+ stim:{text:"For sale: a sugar estate with a mill, forty acres of cane, twelve oxen, and ninety slaves, together with their present and future children, who shall be the property of the buyer and his heirs.",who:"Practice source: adapted plantation sale notice, Barbados, 1680s"},
+ parts:[
+  {k:"A",q:"Identify ONE way the system described in the source differed from forms of slavery in earlier periods.",m:"Atlantic chattel slavery was hereditary, treating people and their children as permanent property, and it became tied to race and to a global commercial plantation economy.",e:"Names a real difference: hereditary status, race-based, permanent property, or scale and commercial focus."},
+  {k:"B",q:"Explain ONE reason that plantation agriculture in the Americas increased the demand for enslaved Africans.",m:"Cash crops such as sugar needed large amounts of intensive labor. Disease had destroyed much of the Indigenous workforce, and European indentured servants were too few and left when their terms ended, so planters bought enslaved Africans to meet the demand.",e:"Gives a cause (labor shortage after epidemics, profits from cash crops) and connects it to demand for enslaved Africans."},
+  {k:"C",q:"Explain ONE way enslaved people resisted slavery between 1450 and 1750.",m:"Enslaved people escaped and formed maroon communities, such as Palmares in Brazil, which survived for most of the 1600s. This shows resistance because it created independent societies that challenged the plantation system.",e:"Names a specific form of resistance (maroon communities, Stono Rebellion in 1739, sabotage, preserving African culture) and explains how it resisted."}
+ ]},
+{title:"Society, belief, and policy",s:"4.5",
+ stim:{text:"A set of paintings from New Spain shows families labeled by ancestry: 'Spaniard and Indian produce Mestizo,' 'Spaniard and African produce Mulatto.' The viceroy's office keeps similar records to decide who may hold office, pay tribute, or practice certain trades.",who:"Practice source: description of casta paintings, New Spain, 1700s"},
+ parts:[
+  {k:"A",q:"Identify ONE way the social structure reflected in the source ranked people.",m:"Colonial society ranked people by ancestry and birthplace, with Spaniards born in Spain (peninsulares) at the top, then creoles, then people of mixed ancestry, then Indigenous and African people.",e:"Names the basis of ranking (ancestry, birthplace, race) or a specific rank order."},
+  {k:"B",q:"Explain ONE example of cultural syncretism that developed in the Americas between 1450 and 1750.",m:"Our Lady of Guadalupe, said to have appeared in 1531 near Mexico City, blended the Virgin Mary with Indigenous traditions about an earlier mother goddess. This is syncretism because Catholic and Indigenous elements merged into a new belief that Indigenous people could embrace.",e:"Other good examples: Vodou in Saint-Domingue or Santería in Cuba blending African spirits with Catholic saints, or Andean festivals that mix Catholic and Inca practices."},
+  {k:"C",q:"Explain ONE way mercantilist policies shaped the economic relationship between European states and their American colonies.",m:"Mercantilist states required colonies to supply raw materials, such as silver and sugar, and to buy manufactured goods from the home country. England's Navigation Acts, for example, forced colonial goods onto English ships, which enriched England and strengthened its merchant fleet.",e:"Names mercantilist policy (monopoly trade, Navigation Acts, bullion focus) and explains how it benefited the home country at the colony's expense."}
+ ]}
+];
+
+/* ---------- STATE ---------- */
+const KEY="apwh-unit4-review-v1";
+let S={known:{},best:0,saq:{},saqDone:{},saqPts:{}};
+try{const r=localStorage.getItem(KEY);if(r){S=Object.assign(S,JSON.parse(r));}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function stats(){
+  $("#st-terms").textContent=TERMS.filter(t=>S.known[t.t]).length+" / "+TERMS.length;
+  $("#st-mcq").textContent=S.best+" / "+MCQ.length;
+  $("#st-saq").textContent=Object.keys(S.saqDone).length+" / "+SAQ.length;
+}
+
+/* ---------- TABS ---------- */
+const TABS=["terms","mcq","saq"];
+function show(id){
+  if(!TABS.includes(id))id="terms";
+  TABS.forEach(t=>{
+    const b=$("#tab-"+t);b.setAttribute("aria-selected",String(t===id));b.tabIndex=t===id?0:-1;
+    $("#panel-"+t).hidden=t!==id;
+  });
+}
+$$(".tab").forEach(b=>b.addEventListener("click",()=>{location.hash=b.dataset.t;show(b.dataset.t);}));
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+
+function chipRow(el,cur,pick){
+  const all=[["all","All topics"]].concat(Object.keys(SEC).map(k=>[k,SEC[k]]));
+  el.innerHTML=all.map(([k,l])=>`<button class="chip" data-s="${k}" aria-pressed="${k===cur}">${esc(l)}</button>`).join("");
+  el.onclick=e=>{const b=e.target.closest("[data-s]");if(b)pick(b.dataset.s);};
+}
+
+/* ---------- TERMS ---------- */
+let tf="all",hideKnown=false,tmode="cards",deck=[],di=0,flipped=false,tq=null,tScore={r:0,w:0},customOrder=null;
+function buildDeck(){
+  deck=TERMS.map((_,i)=>i).filter(i=>(tf==="all"||TERMS[i].s===tf)&&(!hideKnown||!S.known[TERMS[i].t]));
+  if(customOrder){const pos=new Map(customOrder.map((v,i)=>[v,i]));deck.sort((a,b)=>pos.get(a)-pos.get(b));}
+  if(di>=deck.length)di=0;
+}
+function renderTerms(){
+  chipRow($("#t-chips"),tf,k=>{tf=k;di=0;flipped=false;tq=null;renderTerms();});
+  $$("#t-mode button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===tmode)));
+  $("#t-hide-wrap").hidden=tmode!=="cards";
+  tmode==="cards"?renderCards():renderQuiz();
+}
+$("#t-mode").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;tmode=b.dataset.m;flipped=false;tq=null;renderTerms();});
+$("#t-hide").addEventListener("change",e=>{hideKnown=e.target.checked;di=0;flipped=false;renderTerms();});
+
+function renderCards(){
+  buildDeck();
+  const box=$("#t-body");
+  if(!deck.length){box.innerHTML='<div class="empty">You know every term in this set. Uncheck "Hide terms I know" to review them again.</div>';return;}
+  const t=TERMS[deck[di]],known=!!S.known[t.t];
+  box.innerHTML=`
+   <div class="spread"><span class="muted">Card ${di+1} of ${deck.length}</span>
+     <span class="muted">${known?'<span class="known-dot"></span>Marked as known':''}</span></div>
+   <button class="card ${flipped?"back":""}" data-a="flip" aria-live="polite">
+     <span class="tag">${esc(SEC[t.s])}</span>
+     <div class="term">${esc(t.t)}</div>
+     ${flipped?`<p class="def">${esc(t.d)}</p>`:`<p class="hint">Think of a definition and one example, then tap to check. (Space also flips.)</p>`}
+   </button>
+   <div class="row" style="justify-content:space-between">
+     <div class="row"><button class="btn" data-a="prev">Back</button><button class="btn" data-a="next">Next</button><button class="btn" data-a="shuffle">Shuffle</button></div>
+     <div class="row"><button class="btn warn" data-a="learn">Still learning</button><button class="btn good" data-a="got">I know it</button></div>
+   </div>`;
+}
+$("#t-body").addEventListener("click",e=>{
+  const b=e.target.closest("[data-a],[data-o],[data-nq]");if(!b)return;
+  if(tmode==="quiz"){
+    if(b.dataset.o!==undefined)answerQuiz(+b.dataset.o);
+    if(b.dataset.nq!==undefined){tq=null;renderQuiz();}
+    return;
+  }
+  const a=b.dataset.a;
+  if(a==="flip"){flipped=!flipped;}
+  else if(a==="prev"){di=(di-1+deck.length)%deck.length;flipped=false;}
+  else if(a==="next"){di=(di+1)%deck.length;flipped=false;}
+  else if(a==="shuffle"){customOrder=shuffle(TERMS.map((_,i)=>i));di=0;flipped=false;}
+  else if(a==="got"){S.known[TERMS[deck[di]].t]=true;save();stats();flipped=false;if(hideKnown){buildDeck();if(di>=deck.length)di=0;}else di=(di+1)%deck.length;}
+  else if(a==="learn"){delete S.known[TERMS[deck[di]].t];save();stats();flipped=false;di=(di+1)%deck.length;}
+  renderCards();
+});
+document.addEventListener("keydown",e=>{
+  if(location.hash.slice(1)&&location.hash.slice(1)!=="terms")return;
+  if(tmode!=="cards"||/^(TEXTAREA|INPUT|SELECT)$/.test(e.target.tagName))return;
+  if(!$("#panel-terms").hidden&&deck.length){
+    if(e.key===" "){e.preventDefault();flipped=!flipped;renderCards();}
+    else if(e.key==="ArrowRight"){di=(di+1)%deck.length;flipped=false;renderCards();}
+    else if(e.key==="ArrowLeft"){di=(di-1+deck.length)%deck.length;flipped=false;renderCards();}
+  }
+});
+
+function renderQuiz(){
+  const pool=TERMS.filter(t=>tf==="all"||t.s===tf);
+  const box=$("#t-body");
+  if(pool.length<2){box.innerHTML='<div class="empty">Not enough terms in this topic for a quiz.</div>';return;}
+  if(!tq){
+    const t=pool[Math.floor(Math.random()*pool.length)];
+    const same=shuffle(TERMS.filter(x=>x!==t&&x.s===t.s)).slice(0,2);
+    const other=shuffle(TERMS.filter(x=>x!==t&&x.s!==t.s&&!same.includes(x)));
+    const dis=same.concat(other).slice(0,3);
+    tq={t,opts:shuffle([t].concat(dis)),pick:null};
+  }
+  const L="ABCD";
+  box.innerHTML=`
+   <div class="spread"><span class="muted">Which term matches this description?</span>
+    <span class="muted">Correct ${tScore.r} · Missed ${tScore.w}</span></div>
+   <div class="qcard"><span class="tag">${esc(SEC[tq.t.s])}</span>
+    <p class="qdef">${esc(tq.t.d)}</p>
+    <div class="opts">${tq.opts.map((o,i)=>{
+      let c="";if(tq.pick!==null){if(o===tq.t)c="right";else if(i===tq.pick)c="wrong";}
+      return `<button class="opt ${c}" data-o="${i}" ${tq.pick!==null?"disabled":""}><span class="l">${L[i]}</span><span class="opt-body">${esc(o.t)}</span></button>`;}).join("")}</div>
+    ${tq.pick!==null?`<div class="row" style="margin-top:14px"><button class="btn primary" data-nq="1">Next term</button></div>`:""}
+   </div>`;
+}
+function answerQuiz(i){
+  if(tq.pick!==null)return;
+  tq.pick=i;
+  if(tq.opts[i]===tq.t){tScore.r++;S.known[tq.t.t]=true;}else{tScore.w++;delete S.known[tq.t.t];}
+  save();stats();renderQuiz();
+}
+
+/* ---------- MCQ ---------- */
+let mf="all",mq={items:[],i:0,done:false};
+function startMCQ(ids){
+  const base=MCQ.map((q,i)=>i).filter(i=>mf==="all"||MCQ[i].s===mf);
+  mq.items=(ids||base).map(i=>({i,order:shuffle([0,1,2,3]),pick:null}));
+  mq.i=0;mq.done=false;renderMCQ();
+}
+function renderMCQ(){
+  chipRow($("#m-chips"),mf,k=>{mf=k;startMCQ();});
+  const box=$("#m-body");
+  if(!mq.items.length){box.innerHTML='<div class="empty">No questions in this topic yet. Choose another topic.</div>';return;}
+  if(mq.done){
+    const n=mq.items.length,sc=mq.items.filter(it=>it.pick===MCQ[it.i].a).length;
+    const missed=mq.items.filter(it=>it.pick!==MCQ[it.i].a).map(it=>it.i);
+    box.innerHTML=`<div class="qcard"><span class="tag">Set complete</span>
+      <div class="score">${sc} / ${n}</div>
+      <p>${sc===n?"Perfect run. Try the short answer section next.":"Review the questions you missed to lock in the reasoning."}</p>
+      <div class="row" style="margin-top:14px">
+       ${missed.length?`<button class="btn primary" id="m-missed">Retry ${missed.length} missed</button>`:""}
+       <button class="btn" id="m-restart">Restart set</button></div></div>`;
+    $("#m-restart").onclick=()=>startMCQ();
+    if(missed.length)$("#m-missed").onclick=()=>startMCQ(missed);
+    return;
+  }
+  const it=mq.items[mq.i],q=MCQ[it.i],n=mq.items.length,L="ABCD",answered=it.pick!==null;
+  box.innerHTML=`
+   <div class="spread"><span class="muted">Question ${mq.i+1} of ${n}</span><span class="tag">${esc(SEC[q.s])}</span></div>
+   <div class="bar" style="margin:8px 0 4px"><i style="width:${(mq.i+(answered?1:0))/n*100}%"></i></div>
+   <div class="qcard">
+    <div class="source"><p>${esc(q.src)}</p><cite>${esc(q.who)}</cite></div>
+    <p style="font-weight:600;margin-bottom:12px">${esc(q.q)}</p>
+    <div class="opts">${it.order.map((k,pos)=>{
+      let c="";if(answered){if(k===q.a)c="right";else if(k===it.pick)c="wrong";}
+      return `<button class="opt ${c}" data-k="${k}" ${answered?"disabled":""}><span class="l">${L[pos]}</span><span class="opt-body">${esc(q.o[k][0])}${answered&&(k===q.a||k===it.pick)?`<span class="why">${esc(q.o[k][1])}</span>`:""}</span></button>`;}).join("")}</div>
+    ${answered?`<div class="row" style="margin-top:14px"><button class="btn primary" id="m-next">${mq.i+1<n?"Next question":"See score"}</button></div>`:""}
+   </div>`;
+  $$(".opt",box).forEach(b=>b.onclick=()=>{
+    if(it.pick!==null)return;it.pick=+b.dataset.k;renderMCQ();
+  });
+  const nx=$("#m-next");
+  if(nx)nx.onclick=()=>{
+    if(mq.i+1<n){mq.i++;}else{
+      mq.done=true;
+      const sc=mq.items.filter(x=>x.pick===MCQ[x.i].a).length;
+      if(n===MCQ.length&&sc>S.best){S.best=sc;save();stats();}
+    }
+    renderMCQ();window.scrollTo({top:0});
+  };
+}
+
+/* ---------- SAQ ---------- */
+let sq=0;
+const wc=s=>(s.trim().match(/\S+/g)||[]).length;
+function renderSAQ(){
+  $("#s-pick").innerHTML=SAQ.map((q,i)=>`<button data-i="${i}" aria-pressed="${i===sq}">SAQ ${i+1}${S.saqDone[i]?' <span class="done">✓</span>':''}<small>${esc(q.title)}</small></button>`).join("");
+  $("#s-pick").onclick=e=>{const b=e.target.closest("[data-i]");if(b){sq=+b.dataset.i;renderSAQ();}};
+  const q=SAQ[sq],done=!!S.saqDone[sq];
+  const pts=q.parts.reduce((n,p)=>n+(S.saqPts[sq+p.k]?1:0),0);
+  $("#s-body").innerHTML=`
+   <div class="spread"><h2 style="font-size:24px">${esc(q.title)}</h2><span class="tag">${esc(SEC[q.s])}</span></div>
+   <p class="muted" style="margin-top:6px">Answer parts A, B, and C. Aim for 2 to 4 complete sentences per part.</p>
+   ${q.stim?`<div class="source"><p>${esc(q.stim.text)}</p><cite>${esc(q.stim.who)}</cite></div>`:""}
+   ${q.parts.map(p=>{const v=S.saq[sq+p.k]||"";return `
+    <div class="part"><label for="saq-${p.k}">${p.k}. ${esc(p.q)}</label>
+     <textarea id="saq-${p.k}" data-k="${p.k}" placeholder="Type your answer here...">${esc(v)}</textarea>
+     <div class="wc" id="wc-${p.k}">${wc(v)} words</div>
+     ${done?`<div class="model"><h3>Model response</h3><p>${esc(p.m)}</p><p class="earn"><b>What earns the point:</b> ${esc(p.e)}</p>
+       <label class="selfscore"><input type="checkbox" data-pt="${p.k}" ${S.saqPts[sq+p.k]?"checked":""}> I earned this point</label></div>`:""}
+    </div>`;}).join("")}
+   <div class="row" style="margin-top:20px">
+     ${done?`<button class="btn" id="s-hide">Hide model answers</button>`:`<button class="btn primary" id="s-check">Check against model answers</button>`}
+     <button class="btn" id="s-clear">Clear my answers</button>
+   </div>
+   ${done?`<div class="total" id="s-total">Self-score: ${pts} / ${q.parts.length}</div>`:""}`;
+  $$("textarea",$("#s-body")).forEach(t=>t.addEventListener("input",()=>{
+    S.saq[sq+t.dataset.k]=t.value;save();$("#wc-"+t.dataset.k).textContent=wc(t.value)+" words";
+  }));
+  $$("[data-pt]",$("#s-body")).forEach(c=>c.addEventListener("change",()=>{
+    if(c.checked)S.saqPts[sq+c.dataset.pt]=true;else delete S.saqPts[sq+c.dataset.pt];
+    save();$("#s-total").textContent="Self-score: "+q.parts.filter(p=>S.saqPts[sq+p.k]).length+" / "+q.parts.length;
+  }));
+  const chk=$("#s-check");if(chk)chk.onclick=()=>{S.saqDone[sq]=true;save();stats();renderSAQ();};
+  const hid=$("#s-hide");if(hid)hid.onclick=()=>{delete S.saqDone[sq];save();stats();renderSAQ();};
+  $("#s-clear").onclick=()=>{q.parts.forEach(p=>{delete S.saq[sq+p.k];delete S.saqPts[sq+p.k];});delete S.saqDone[sq];save();stats();renderSAQ();};
+}
+
+/* ---------- INIT ---------- */
+stats();renderTerms();startMCQ();renderSAQ();show(location.hash.slice(1));
+})();
+</script>
+
+</body></html>
